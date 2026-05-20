@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAC E-Voting System</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="login-bg">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="ring ring-1"></div>
+    <div class="ring ring-2"></div>
+
+    <div class="login-card">
+      <div class="login-head">
+        <div class="logo-wrap">
+          <img src="images/logo.png" alt="Saint Anthony's College Logo" class="school-logo" />
+        </div>
+
+        <h1 class="school-name">Saint Anthony's College</h1>
+        <p class="system-label">ELECTRONIC VOTING SYSTEM</p>
+
+        <div class="divider-row">
+          <div class="divider-line"></div>
+          <div class="divider-dot"></div>
+          <div class="divider-line"></div>
+        </div>
+      </div>
+
+      <div class="login-tabs">
+        <button class="tab-btn active" type="button" id="studentTab">Student</button>
+        <button class="tab-btn" type="button" id="adminTab">Admin</button>
+      </div>
+
+      <div class="login-body">
+        <form id="studentForm" class="login-form active" action="php/student_login.php" method="POST">
+          <label for="student_id" class="form-label">Student ID Number</label>
+
+          <div class="id-input-wrap">
+            <span class="id-icon">⌕</span>
+            <input
+              type="text"
+              id="student_id"
+              name="student_id"
+              class="id-input"
+              placeholder="202311030001"
+              maxlength="12"
+              autocomplete="off"
+              required
+            />
+            <span class="id-count" id="idCount">0/12</span>
+          </div>
+
+          <label for="student_password" class="form-label label-spacing">Password</label>
+          <input
+            type="password"
+            id="student_password"
+            name="password"
+            class="text-input"
+            placeholder="Enter your password"
+            required
+          />
+
+          <div class="student-preview" id="studentPreview">
+            <div class="preview-avatar" id="previewAvatar">SA</div>
+            <div class="preview-info">
+              <div class="preview-name" id="previewName">Student Name</div>
+              <div class="preview-course" id="previewCourse">Course</div>
+              <div class="preview-year" id="previewYear">Year Level</div>
+            </div>
+            <div class="preview-badge">Verified</div>
+          </div>
+
+          <p class="help-text">
+            Your name, course, and year level will be detected automatically from your student ID.
+          </p>
+
+          <div class="error-bar" id="studentError"></div>
+
+          <button type="submit" class="login-btn" id="studentLoginBtn">
+            Proceed to Vote
+          </button>
+        </form>
+
+        <form id="adminForm" class="login-form" action="php/admin_login.php" method="POST">
+          <label for="admin_username" class="form-label">Username</label>
+          <input
+            type="text"
+            id="admin_username"
+            name="username"
+            class="text-input"
+            placeholder="Enter admin username"
+            required
+          />
+
+          <label for="admin_password" class="form-label label-spacing">Password</label>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="admin_password"
+              name="password"
+              class="text-input password-input"
+              placeholder="Enter admin password"
+              required
+            />
+            <button type="button" class="toggle-password" id="togglePassword">Show</button>
+          </div>
+
+          <p class="demo-text">Demo: admin / sac2026</p>
+
+          <div class="error-bar" id="adminError"></div>
+
+          <button type="submit" class="login-btn">
+            Access Admin Panel
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <p class="login-footer">© 2026 Saint Anthony's College — All Rights Reserved</p>
+  </div>
+
+  <script src="javascript/script.js"></script>
+</body>
+</html>

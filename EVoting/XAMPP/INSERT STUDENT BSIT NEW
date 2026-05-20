@@ -1,0 +1,1 @@
+INSERT INTO students (student_id, full_name, password, status) VALUES ('202311030002', 'Dikembe Galiliea', '202311030002', 'active');
